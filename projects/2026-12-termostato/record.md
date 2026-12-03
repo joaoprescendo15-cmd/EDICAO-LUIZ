@@ -30,3 +30,21 @@
 - 2026-12-03: `decupa.py` fix: the small model put "por enquanto" 0.5 s early in a silence, so the piece began with
   dead air. The voice start is now looked for up to the first word's end (0.6 to 1.5 s, was 0.2 s); several heads
   moved 0.3-0.9 s later, nothing clipped (only silent frames are skipped).
+- 2026-12-03: Part 1 transcribed (2720 words). Its "técnicas de guru" tries (#1949 on, ~12 of them) and the
+  "Tu não precisa responder isso agora" line are said for the last time at the start of part 2, so p1 stops at
+  #1948. Takes (`keep1.json`): [[77,125],[126,184],[200,222],[223,312],[320,330],[337,368],[369,453],[454,533],
+  [569,611],[891,972],[979,1152],[1211,1290],[1291,1361],[1502,1572],[1616,1690],[1707,1778],[1868,1948]].
+  Notes: the opening's last try starts at "agora realmente" (its "Agora, finalmente," out); "o problema é que..."
+  kept from its first, whole try (#454-533, with "Mas o bom..."): the retry (#534-568) has two long stops and no
+  second half, and the renderer plays pieces in the raw's order, so it cannot be put before #491; the identity
+  explanation and the child example: their last tries; the chain: the third try; p1 5:45.
+- 2026-12-03: Parts 2 and 3 rendered (1080p HEVC, ~7 min for 4:20): 259.67 / 259.66 s and 78.83 / 78.82 s
+  (picture / sound), equal to the timelines. Frames at start, middle, end look right (face whole).
+- 2026-12-03: Part 1 rendered: 345.07 / 345.06 s. Joined to **`Downloads/Termostato - editado.mp4`**: 1920x1080
+  HEVC 30 fps + AAC 192k, 11:23.57 (683.567 s, picture and sound equal), 410 MB. Join: pictures copied (concat
+  list); sound NOT through the concat list (it left the first part's AAC start delay in: all sound 21.3 ms late),
+  but each part's sound padded/trimmed to its picture length and joined with the concat filter (without the pad it
+  drifted -6.7 ms at part 2, -15.3 ms at part 3). Checked: sound of the whole against each part at 200 s (p1),
+  100 s (p2), 40 and 75 s (p3): 0.0 ms. Frames at the start, both joins and the end: face whole, gentle zoom.
+  Not checked by ear. Then the raws (`Termostato brutos`) and part videos deleted (João's yes); 4.6 GB free.
+- Waiting for Luiz's review.
