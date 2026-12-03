@@ -57,3 +57,9 @@
   inside speech) out: "Elas são importantes em alguns momentos. Uma identidade nova é 95% ação...". Not taken out:
   "Essa, essa imagem" (5:20; the sound does not show two clear words), "E isso com outras experiências, somada
   outras experiências" (a self-correction inside one breath). 234 pieces, 10:12.
+- 2026-12-03: v2 rendered from the delivered file (`render_cut.py`, no zoom added, HEVC quality 20, ~6 min).
+  Two tool fixes on the way: a flat sum of 234 pieces made ffmpeg fail ("Cannot allocate memory"): balanced
+  sums now; sound blocks of 1 ms lost ~0.5 ms a cut (0.1 s ahead by the end): blocks of 16 samples now (a frame
+  is 100 of them), sync 0.0 ms at 9 points. The v2 sound transcribed phrase by phrase to check: the flagged
+  repeats are gone; three fillers left ("eh" 6:30, "Ahn" 7:53, "é" 7:56 of v1), each found on short clips of
+  the sound and taken out (`v2_remove.txt` end). Re-rendered.
