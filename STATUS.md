@@ -8,5 +8,9 @@ Last updated: 2026-12-03.
 - First video: raw about 30 min, uncut. When it arrives, put it in `media/<date>-<name>/`, copy the tools the job needs
   from `JOAO-PRESCENDO/tools` (footage, transcription, render, qc), and start `projects/<date>-<name>/record.md`.
 
+## Remote
+- `origin` = https://github.com/joaoprescendo15-cmd/EDICAO-LUIZ.git, **public** (João chose it, 2026-12-03).
+  Commit and push without asking; never anything private.
+
 ## Waiting on João
-- An empty private repository on his GitHub named `EDICAO-LUIZ`, so this folder can be backed up there.
+- Luiz's instructions for his long videos.

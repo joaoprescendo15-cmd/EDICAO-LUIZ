@@ -49,6 +49,8 @@ Portuguese and marked `(para o João)` / `(para o Luiz)`.
 - Nothing outward-facing without João's yes in the chat: publishing, posting, messaging anyone, sharing this
   repository, spending money.
 - Never commit or print secrets or keys; João fills key files himself.
+- The GitHub repository is **public** (João's choice, 2026-12-03): anyone can read every committed file. Commit only
+  the work (rules, notes on editing, tools); nothing personal about Luiz or João beyond that.
 - CapCut: never sign in or ask for an account; read projects, add the agent's own as files, never change, rename or
   delete anyone's.
 - This repository is only about Luiz's videos. Tools may be copied from `C:\Users\joaov\code\JOAO-PRESCENDO\tools`
