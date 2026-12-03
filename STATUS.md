@@ -6,6 +6,10 @@ Last updated: 2026-12-03.
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
   (`projects/2026-12-espelho/record.md`). Waiting for Luiz's review: log any correction in `feedback/log.md`, then
   `rules/`. The raw `Copy of Espelho .mov` (2.7 GB) is still in Downloads: João may delete it.
+- **Termostato next** (João 2026-12-03, before Renascer): 3 parts, 3.35 GB, ~24 min of footage. Disk had 0.3 GB
+  free: asked João to delete the Espelho raw and move the finished Espelho out, then download the 3 parts to
+  Downloads. Plan: transcribe with faster-whisper **small** (already in the cache, no 1.5 GB download), render part
+  by part, delete each part's raw only with João's yes. Renascer after (0.4 GB, ~3 min).
 - Next lessons in the Drive folder (`media/SOURCES.md`): Renascer, Termostato (3 parts). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
     work from the file. Never stream a long job from a link.
