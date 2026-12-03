@@ -50,19 +50,21 @@ def main():
     sel, zoom, shift = [], [], []
     for s in shots:
         i, e = s["in"], s["in"] + s["dur"]
-        sel.append("between(t,%.4f,%.4f)" % (i, e - 0.0005))
+        # [in, end) on whole frames: in - 0.1 ms and end - 0.1 ms, so the frame (or sound block) that starts exactly
+        # at the edge goes on the right side whatever the rounding
+        sel.append("between(t,%.6f,%.6f)" % (i - 0.0001, e - 0.0001))
         # a kept frame goes where its own time says (raw time - piece start + piece place), not "the next frame":
         # the iPhone raw skips a frame now and then (35308 frames in 1178.13 s, Espelho), and counting frames made
         # the picture run 0.49 s ahead of the sound by the end (2026-12-03). The gaps are filled by fps=30.
-        shift.append("between(T,%.4f,%.4f)*%.6f" % (i, e - 0.0005, s["at"] - i))
+        shift.append("between(T,%.6f,%.6f)*%.6f" % (i - 0.0001, e - 0.0001, s["at"] - i))
         pts = (s.get("keyframes") or {}).get("scale")
         if pts:
             z0, z1 = float(pts[0][1]), float(pts[-1][1])
             # z0 + (z1-z0) * (t - in) / dur, only inside this piece (z0 is 1.0 unless a zoom runs on across cuts,
             # cut_phrases.py)
             # (the same window as select: two pieces that touch must not both count at the shared instant)
-            zoom.append("between(t,%.4f,%.4f)*(%.6f+%.6f*(t-%.4f))" % (
-                i, e - 0.0005, z0 - 1, (z1 - z0) / s["dur"], i))
+            zoom.append("between(t,%.6f,%.6f)*(%.6f+%.6f*(t-%.4f))" % (
+                i - 0.0001, e - 0.0001, z0 - 1, (z1 - z0) / s["dur"], i))
     sel_expr = bsum(sel)
     shift_expr = bsum(shift)
     z_expr = "1+" + bsum(zoom) if zoom else "1"
@@ -75,7 +77,19 @@ def main():
     vf = ("select='{sel}',{zoom}"
           "setpts='(T+{shift})/TB',fps=30:start_time=0,format=nv12").format(
               sel=sel_expr, zoom=zoom_part, shift=shift_expr)
-    af = "asetnsamples=n=48:p=0,aselect='{sel}',asetpts=N/SR/TB".format(sel=sel_expr)
+    # The sound in blocks that tile a frame exactly (48 kHz: 1600 samples a frame, blocks of 16), so each piece
+    # keeps exactly its length in sound. Blocks of 48 (1 ms) lost ~0.5 ms a cut: with 234 cuts the sound ran
+    # 0.1 s ahead by the end (Termostato v2, 2026-12-03).
+    nblock = 48
+    try:
+        sr = int(subprocess.run(["ffprobe", "-v", "error", "-select_streams", "a:0", "-show_entries",
+                                 "stream=sample_rate", "-of", "csv=p=0", src], capture_output=True, text=True,
+                                timeout=120).stdout.strip())
+        if sr % 30 == 0:
+            nblock = max(d for d in range(1, 51) if (sr // 30) % d == 0)
+    except (ValueError, subprocess.SubprocessError):
+        print("note: sound rate unknown; blocks of 48 samples (may drift ~0.5 ms a cut)")
+    af = "asetnsamples=n={n}:p=0,aselect='{sel}',asetpts=N/SR/TB".format(n=nblock, sel=sel_expr)
 
     total = sum(s["dur"] for s in shots)
     fd, script = tempfile.mkstemp(suffix=".txt", prefix="render_cut_")
