@@ -6,5 +6,6 @@ Luiz's rules in force, one file per step. Only his instructions, his published v
 |---|---|
 | `cutting.md` | Cutting the raw video down (decupagem) |
 | `zooms.md` | Slow progressive zooms |
+| `delivery.md` | How he gets the edit: a CapCut project for his computer (trial) |
 
-Not set yet (none asked for so far): sound, captions, texts, pictures, export.
+Not set yet (none asked for so far): sound, captions, texts, pictures.
