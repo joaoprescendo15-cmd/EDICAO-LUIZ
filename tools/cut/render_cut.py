@@ -7,7 +7,7 @@
 - The raw is read once, start to end (it may be a URL: this computer had no room for the 2.7 GB raw, 2026-12-03):
   frames inside a piece are kept (select), the rest dropped; the sound the same, in 1-ms blocks so it stays in sync
   at every cut.
-- Each piece's slow zoom (its "keyframes" scale, 1.0 at its start to z at its end, linear) is drawn by scaling the
+- Each piece's slow zoom (its "keyframes" scale, z0 at its start to z1 at its end, linear) is drawn by scaling the
   frame up and cropping back to the canvas, closing in on --anchor-y (the height of his eyes; 0.5 = centre).
 - Encoded on the Intel chip (hevc_qsv), 3840x2160 30 fps, the sound AAC 48 kHz stereo 192k. --from/--to: only the
   pieces that start in that part of the cut; the raw is still read from its start, so a test should be early (--to 30).
@@ -48,9 +48,12 @@ def main():
         shift.append("between(T,%.4f,%.4f)*%.6f" % (i, e - 0.0005, s["at"] - i))
         pts = (s.get("keyframes") or {}).get("scale")
         if pts:
-            z1 = float(pts[-1][1])
-            # 1 + (z1-1) * (t - in) / dur, only inside this piece
-            zoom.append("between(t,%.4f,%.4f)*%.6f*(t-%.4f)" % (i, e, (z1 - 1) / s["dur"], i))
+            z0, z1 = float(pts[0][1]), float(pts[-1][1])
+            # z0 + (z1-z0) * (t - in) / dur, only inside this piece (z0 is 1.0 unless a zoom runs on across cuts,
+            # cut_phrases.py)
+            # (the same window as select: two pieces that touch must not both count at the shared instant)
+            zoom.append("between(t,%.4f,%.4f)*(%.6f+%.6f*(t-%.4f))" % (
+                i, e - 0.0005, z0 - 1, (z1 - z0) / s["dur"], i))
     sel_expr = "+".join(sel)
     shift_expr = "+".join(shift)
     z_expr = "1+" + "+".join(zoom) if zoom else "1"
