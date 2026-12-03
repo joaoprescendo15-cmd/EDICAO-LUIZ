@@ -6,11 +6,15 @@ Last updated: 2026-12-03.
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
   (`projects/2026-12-espelho/record.md`). Waiting for Luiz's review: log any correction in `feedback/log.md`, then
   `rules/`. João deleted its raw.
-- **Termostato delivered** (2026-12-03): `C:\Users\joaov\Downloads\Termostato - editado.mp4`, 11:23, 1080p (its
-  raws are 1080p), from 3 parts (39 min). `projects/2026-12-termostato/record.md`. Raws deleted (João's yes);
-  4.6 GB free. Transcribed with faster-whisper small (medium is not on disk); a lesson in parts: one timeline per
-  part, then join (the record's last entry: each part's sound padded to its picture, concat filter). Waiting for
-  Luiz's review.
+- **Termostato v2 delivered** (2026-12-03, after the review): `C:\Users\joaov\Downloads\Termostato - editado v2.mp4`,
+  10:12, cut from the first delivery (`Termostato - editado.mp4`, 11:23; João: only take things out, no raws).
+  Repeats, stumbles, fillers out; every pause ~0.12 s (`projects/2026-12-termostato/record.md`,
+  `media/2026-12-termostato/v2_remove.txt`). The old file stays in Downloads until v2 is approved (it is v2's
+  source). Raws deleted. Waiting for the review.
+- **How to cut from now on** (Luiz's review, `rules/cutting.md` C3-C6): transcribe phrase by phrase
+  (`tools/recording/phrases.py`; a whole-file transcript hides repeats and fillers), pick, read the kept text once
+  for sense, then transcribe the render again and look for "ahn"/"é"/repeats before delivering. A lesson in parts:
+  one timeline per part, then join (Termostato record: each part's sound padded to its picture, concat filter).
 - **Renascer next** (one file, 0.4 GB): ask João to download it to Downloads.
 - Lessons in the Drive folder (`media/SOURCES.md`). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
@@ -31,4 +35,4 @@ Last updated: 2026-12-03.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho and Termostato.
+- Luiz's review of Espelho and of Termostato v2.
