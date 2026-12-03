@@ -1,0 +1,83 @@
+#!/usr/bin/env python3
+"""Render a cut timeline (decupa.py's) as the finished video, in one pass over the raw (rules/delivery.md D0).
+
+    python tools/cut/render_cut.py <timeline.json> <out.mp4> [--src <file or URL>] [--from S --to S] [--dry-run]
+           [--quality 22] [--anchor-y 0.5]
+
+- The raw is read once, start to end (it may be a URL: this computer had no room for the 2.7 GB raw, 2026-12-03):
+  frames inside a piece are kept (select), the rest dropped; the sound the same, in 1-ms blocks so it stays in sync
+  at every cut.
+- Each piece's slow zoom (its "keyframes" scale, 1.0 at its start to z at its end, linear) is drawn by scaling the
+  frame up and cropping back to the canvas, closing in on --anchor-y (the height of his eyes; 0.5 = centre).
+- Encoded on the Intel chip (hevc_qsv), 3840x2160 30 fps, the sound AAC 48 kHz stereo 192k. --from/--to: only the
+  pieces that start in that part of the cut; the raw is still read from its start, so a test should be early (--to 30).
+"""
+import argparse
+import json
+import os
+import subprocess
+import sys
+import tempfile
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("timeline"); ap.add_argument("out")
+    ap.add_argument("--src", help="the raw (file or URL); default: the timeline's src")
+    ap.add_argument("--from", dest="t0", type=float, default=0.0)
+    ap.add_argument("--to", dest="t1", type=float, default=1e9)
+    ap.add_argument("--quality", type=int, default=22, help="hevc_qsv global_quality (lower = better, bigger)")
+    ap.add_argument("--anchor-y", type=float, default=0.5)
+    ap.add_argument("--dry-run", action="store_true")
+    a = ap.parse_args()
+
+    tl = json.load(open(a.timeline, encoding="utf-8"))
+    W, H = int(tl["canvas"]["width"]), int(tl["canvas"]["height"])
+    shots = [s for s in tl["video"] if a.t0 <= s["at"] < a.t1]
+    if not shots:
+        sys.exit("no pieces in that part")
+    src = a.src or shots[0]["src"]
+
+    sel, zoom = [], []
+    for s in shots:
+        i, e = s["in"], s["in"] + s["dur"]
+        sel.append("between(t,%.4f,%.4f)" % (i, e - 0.0005))
+        pts = (s.get("keyframes") or {}).get("scale")
+        if pts:
+            z1 = float(pts[-1][1])
+            # 1 + (z1-1) * (t - in) / dur, only inside this piece
+            zoom.append("between(t,%.4f,%.4f)*%.6f*(t-%.4f)" % (i, e, (z1 - 1) / s["dur"], i))
+    sel_expr = "+".join(sel)
+    z_expr = "1+" + "+".join(zoom) if zoom else "1"
+
+    # The frame scaled by z (even sizes), then cropped back to W x H, keeping the anchor point still.
+    vf = ("select='{sel}',"
+          "scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,"
+          "crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*{ay}',"
+          "setpts=N/30/TB,format=nv12").format(sel=sel_expr, W=W, H=H, z=z_expr, ay=a.anchor_y)
+    af = "asetnsamples=n=48:p=0,aselect='{sel}',asetpts=N/SR/TB".format(sel=sel_expr)
+
+    total = sum(s["dur"] for s in shots)
+    fd, script = tempfile.mkstemp(suffix=".txt", prefix="render_cut_")
+    with os.fdopen(fd, "w", encoding="utf-8") as f:
+        f.write("[0:v:0]%s[v];[0:a:0]%s[a]" % (vf, af))
+    cmd = ["ffmpeg", "-hide_banner", "-v", "error", "-stats", "-y"]
+    if src.startswith("http"):
+        cmd += ["-reconnect", "1", "-reconnect_streamed", "1", "-reconnect_delay_max", "30"]
+    # The raw is always read from its start (the expressions use its clock); a short test (--to 30) stops early
+    # because of -t, so it reads only the first minutes.
+    cmd +=["-i", src, "-/filter_complex", script, "-map", "[v]", "-map", "[a]",
+            "-c:v", "hevc_qsv", "-preset", "medium", "-global_quality", str(a.quality), "-tag:v", "hvc1",
+            "-r", "30", "-c:a", "aac", "-b:a", "192k", "-ar", "48000", "-ac", "2",
+            "-t", "%.3f" % total, "-movflags", "+faststart", a.out]
+    print("%d pieces, %.1f s (%d:%02d), %d with zoom; filter script %s (%d chars)" % (
+        len(shots), total, int(total // 60), int(total % 60), len(zoom), script, len(vf) + len(af)))
+    if a.dry_run:
+        print(" ".join(cmd)); return
+    r = subprocess.run(cmd)
+    os.remove(script)
+    sys.exit(r.returncode)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,15 @@
+{
+  "cpu": [
+    "long_video.py",
+    "render_short.py",
+    "render.py",
+    "sync_check.py",
+    "prep_clips.py"
+  ],
+  "gpu": [
+    "transcribe.py"
+  ],
+  "cpu+gpu": [
+    "long_video.py --encoder nvenc"
+  ]
+}

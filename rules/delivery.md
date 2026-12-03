@@ -1,8 +1,16 @@
 # Delivery
 
-How Luiz gets the edit. From the chat on 2026-12-03 [n:2026-12-03-entrega-capcut.md]. (person) = he said it.
+How Luiz gets the edit. (person) = João or Luiz said it.
 
-D1. (trial, until the first test works) **A CapCut project for his computer**, so he can change any cut or zoom.
+D0. **The finished lesson as a video file in 4K, in João's Downloads folder**, not a CapCut project (João,
+    2026-12-03: "nao precisa montar no capcut, mantenha em 4k a aula e jogue apenas no meu downloads")
+    [n:2026-12-03-joao-sem-capcut-4k-downloads.md]. 3840x2160 like the raw, 30 fps, his sound as recorded. João
+    passes it on; the agent never sends it. (person)
+
+## The CapCut way (not in use since D0; kept in case they ask for it again)
+From the chat on 2026-12-03 [n:2026-12-03-entrega-capcut.md].
+
+D1. **A CapCut project for his computer**, so he can change any cut or zoom.
     Luiz's CapCut is not on this computer and the agent never signs in, so: (person: "No computador")
     - Build the project here with `tools/capcut_writer/to_capcut.py ... --out media/<video>/out` (never his account,
       never the cloud).
