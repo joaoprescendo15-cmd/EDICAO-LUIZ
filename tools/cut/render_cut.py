@@ -38,23 +38,29 @@ def main():
         sys.exit("no pieces in that part")
     src = a.src or shots[0]["src"]
 
-    sel, zoom = [], []
+    sel, zoom, shift = [], [], []
     for s in shots:
         i, e = s["in"], s["in"] + s["dur"]
         sel.append("between(t,%.4f,%.4f)" % (i, e - 0.0005))
+        # a kept frame goes where its own time says (raw time - piece start + piece place), not "the next frame":
+        # the iPhone raw skips a frame now and then (35308 frames in 1178.13 s, Espelho), and counting frames made
+        # the picture run 0.49 s ahead of the sound by the end (2026-12-03). The gaps are filled by fps=30.
+        shift.append("between(T,%.4f,%.4f)*%.6f" % (i, e - 0.0005, s["at"] - i))
         pts = (s.get("keyframes") or {}).get("scale")
         if pts:
             z1 = float(pts[-1][1])
             # 1 + (z1-1) * (t - in) / dur, only inside this piece
             zoom.append("between(t,%.4f,%.4f)*%.6f*(t-%.4f)" % (i, e, (z1 - 1) / s["dur"], i))
     sel_expr = "+".join(sel)
+    shift_expr = "+".join(shift)
     z_expr = "1+" + "+".join(zoom) if zoom else "1"
 
     # The frame scaled by z (even sizes), then cropped back to W x H, keeping the anchor point still.
     vf = ("select='{sel}',"
           "scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,"
           "crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*{ay}',"
-          "setpts=N/30/TB,format=nv12").format(sel=sel_expr, W=W, H=H, z=z_expr, ay=a.anchor_y)
+          "setpts='(T+{shift})/TB',fps=30:start_time=0,format=nv12").format(
+              sel=sel_expr, W=W, H=H, z=z_expr, ay=a.anchor_y, shift=shift_expr)
     af = "asetnsamples=n=48:p=0,aselect='{sel}',asetpts=N/SR/TB".format(sel=sel_expr)
 
     total = sum(s["dur"] for s in shots)
@@ -72,6 +78,8 @@ def main():
             "-t", "%.3f" % total, "-movflags", "+faststart", a.out]
     print("%d pieces, %.1f s (%d:%02d), %d with zoom; filter script %s (%d chars)" % (
         len(shots), total, int(total // 60), int(total % 60), len(zoom), script, len(vf) + len(af)))
+    if src.startswith("http"):
+        print("note: a Drive link can break mid-way (2026-12-03); a downloaded file is safer")
     if a.dry_run:
         print(" ".join(cmd)); return
     r = subprocess.run(cmd)

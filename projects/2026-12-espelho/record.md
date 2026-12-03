@@ -37,3 +37,12 @@
   link at all. Not worked around: Drive's limit is Drive's. Instead João downloads the copy himself, signed in, to
   Downloads; render from that local file (`render_cut.py --src`). Disk: the transcription model cache deleted
   (1.5 GB, it downloads again when needed) -> 4.7 GB free: raw 2.7 + result ~1.2.
+- 2026-12-03: João downloaded his copy (signed in) to Downloads, 2,709,211,267 bytes (same as the raw). Rendered
+  from it (`render_cut.py --src`, 26 min, 9 fps). First result: picture 0.49 s shorter than the sound: the iPhone raw
+  skips frames now and then (35308 frames in 1178.13 s, avg 29.97 fps) and the render counted frames. Fixed: each
+  kept frame placed by its own time (setpts by piece), the gaps filled by fps=30. Rendered again.
+- **2026-12-03, delivered to João's Downloads: `Espelho - editado 4K.mp4`**, 3840x2160 HEVC 30 fps, AAC 192k,
+  7:48.03 (picture 468.03 s, sound 468.02 s), 1.16 GB, ~20 Mbit/s. Checked: a frame at 7:29 matches the raw at
+  exactly its place (0 offset best of +-0.2 s), so the lips follow the voice to the end; 4 frames looked at (start,
+  end of a 35-s zoom, middle, end): face whole, zoom gentle. Not checked by ear: the sound at the 33 joins.
+- Waiting: Luiz's review (through João).
