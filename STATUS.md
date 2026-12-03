@@ -8,8 +8,9 @@ Last updated: 2026-12-03.
   João's Downloads: `python tools/cut/render_cut.py media/2026-12-espelho/timeline.json
   "C:/Users/joaov/Downloads/Espelho - editado 4K.mp4" --anchor-y 0.33 [--src <new link>]` (~40 min, background),
   then check its length is 7:48 (the first test came out short) and look at a few frames.
-- Blocked: Google Drive "Quota exceeded" on the raw (too many link downloads in 24 h). Fix: João makes a copy in
-  his own Drive and shares it by link (then `--src` with the new id), or wait a day.
+- Blocked: Google Drive "Quota exceeded" on the raw and on João's copy. Waiting: João downloads the copy himself
+  (signed in) to Downloads; then render with `--src "C:/Users/joaov/Downloads/<file>.mov"`, check, and João may
+  delete the raw from Downloads. Zooms are now gentle (Z2, at most 104%).
 - Delivery changed: the finished 4K file in Downloads, no CapCut (`rules/delivery.md` D0).
 - Other lessons in the folder (`media/SOURCES.md`): Renascer, Termostato (3 parts).
 - Disk is nearly full (3.2 GB free): stream from Drive rather than downloading the raw.

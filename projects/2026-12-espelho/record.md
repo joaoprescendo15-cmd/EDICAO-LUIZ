@@ -29,3 +29,11 @@
   answered "Quota exceeded" for the file: too many downloads by link in 24 h (the sound read twice, frames, tests).
   Waiting on João: a copy of the file in his own Drive (fresh limit), or the next day.
 - Disk: 1.0 GB free at the start; old temp files and CapCut's cache cleared (0.75 GB) -> 3.2 GB.
+- 2026-12-03: João's correction: zooms gentler, only for a sense of movement (feedback log; `rules/zooms.md` Z2 now
+  +0.3%/s, at most 104%). Timeline rebuilt with it.
+- 2026-12-03: João made a copy of the raw in his Drive (fresh link). The one-pass render from it stopped at 0:58
+  ("Invalid data": the link started answering Drive's "Quota exceeded" page to open-ended reads; small fixed byte
+  ranges still came through). `tools/cut/render_pieces.py` (piece by piece, retries) written; it could not open the
+  link at all. Not worked around: Drive's limit is Drive's. Instead João downloads the copy himself, signed in, to
+  Downloads; render from that local file (`render_cut.py --src`). Disk: the transcription model cache deleted
+  (1.5 GB, it downloads again when needed) -> 4.7 GB free: raw 2.7 + result ~1.2.

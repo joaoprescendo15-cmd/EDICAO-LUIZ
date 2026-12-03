@@ -13,8 +13,8 @@ What it does with each kept range:
 - Puts each piece's edges on the sound, not on the transcript: the first and last 10 ms frame louder than the noise
   floor near the word's edge, plus a small pad (--head, --tail), so no syllable is clipped and the gap between two
   pieces is the least possible (C3): about head + tail seconds of silence.
-- Zooms (Z1-Z3): every piece of 2.5 s or more gets a slow zoom from 100% at its first frame to its end: 2.5-3 s
-  +4.5%, 3-5 s +6.5%, over 5 s +8% growing to +10% at 10 s and longer. Shorter pieces: no zoom. --anchor-y: the
+- Zooms (Z1-Z3): every piece of 2.5 s or more gets a slow zoom from 100% at its first frame to its end, +0.3% a
+  second, at most +4%. Shorter pieces: no zoom. --anchor-y: the
   height it closes in on (his eyes), so his face stays still and his head is not cut (Z4).
 Writes the timeline in tools/capcut_writer's format (video pieces only, the clip's own sound on).
 Standard library only.
@@ -89,14 +89,12 @@ def offset(db, t, thr, back=0.20, fwd=0.45):
     return t
 
 
-def zoom_for(dur):
+def zoom_for(dur, rate=0.003, top=1.04):
+    """Z1-Z2: pieces of 2.5 s or more, +0.3% a second, at most +4% (João 2026-12-03: "não precisa dar um zoom tão
+    brutal ... apenas progressivo pra dar uma sensação de movimento")."""
     if dur < 2.5:
         return None
-    if dur < 3.0:
-        return 1.045
-    if dur <= 5.0:
-        return 1.065
-    return 1.08 + 0.02 * min(1.0, (dur - 5.0) / 5.0)
+    return min(top, 1.0 + rate * dur)
 
 
 def main():
