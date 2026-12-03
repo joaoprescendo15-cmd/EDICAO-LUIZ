@@ -1,3 +1,10 @@
 # Rules
 
-Empty until Luiz gives his instructions. One file per step.
+Luiz's rules in force, one file per step. Only his instructions, his published videos and his reviews make them.
+
+| File | Step |
+|---|---|
+| `cutting.md` | Cutting the raw video down (decupagem) |
+| `zooms.md` | Slow progressive zooms |
+
+Not set yet (none asked for so far): sound, captions, texts, pictures, export.
