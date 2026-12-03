@@ -18,4 +18,4 @@ D2. If the test fails on his computer (the project does not show, or his CapCut 
 ## Test (2026-12-03)
 `media/teste-capcut/teste-capcut-luiz.zip`: a 12-s test pattern (not his footage), cut in two with a slow zoom on each,
 plus the steps. The same project was pasted into this computer's CapCut folder without a list entry, the way he
-will do it, to see first whether CapCut shows a pasted project. Results: `STATUS.md`.
+will do it: **it showed** (João: "Apareceu"). Still to check: Luiz's computer. Results: `STATUS.md`.

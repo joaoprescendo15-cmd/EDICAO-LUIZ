@@ -18,10 +18,10 @@ Last updated: 2026-12-03.
 - Luiz uses CapCut on his computer: the edit goes to him as a CapCut project folder (trial).
 - Test package for Luiz: `media/teste-capcut/teste-capcut-luiz.zip` (9 MB). João sends it; Luiz follows its LEIA-ME.
 - The same test project ("TESTE LUIZ agent") was pasted into this computer's CapCut folder **without** a list entry,
-  as Luiz will. Waiting: João opens CapCut and says whether it shows and plays with the two slow zooms.
-  If it does not show here, fix that before Luiz tries (then rebuild the zip).
+  as Luiz will. **João, 2026-12-03: "Apareceu"**: CapCut lists a pasted project with no list entry. Next: Luiz's
+  computer (another path, maybe another CapCut version).
 
 ## Waiting on João / Luiz
-- João: open CapCut here and check "TESTE LUIZ agent"; send the zip to Luiz.
+- João: send the zip to Luiz.
 - Luiz: the test result (shows? plays? zooms? Windows or Mac? CapCut version if it fails).
 - The first raw video.
