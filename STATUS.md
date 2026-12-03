@@ -5,12 +5,14 @@ Last updated: 2026-12-03.
 ## Next session starts here
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
   (`projects/2026-12-espelho/record.md`). Waiting for Luiz's review: log any correction in `feedback/log.md`, then
-  `rules/`. The raw `Copy of Espelho .mov` (2.7 GB) is still in Downloads: João may delete it.
-- **Termostato next** (João 2026-12-03, before Renascer): 3 parts, 3.35 GB, ~24 min of footage. Disk had 0.3 GB
-  free: asked João to delete the Espelho raw and move the finished Espelho out, then download the 3 parts to
-  Downloads. Plan: transcribe with faster-whisper **small** (already in the cache, no 1.5 GB download), render part
-  by part, delete each part's raw only with João's yes. Renascer after (0.4 GB, ~3 min).
-- Next lessons in the Drive folder (`media/SOURCES.md`): Renascer, Termostato (3 parts). Learned on Espelho:
+  `rules/`. João deleted its raw.
+- **Termostato delivered** (2026-12-03): `C:\Users\joaov\Downloads\Termostato - editado.mp4`, 11:23, 1080p (its
+  raws are 1080p), from 3 parts (39 min). `projects/2026-12-termostato/record.md`. Raws deleted (João's yes);
+  4.6 GB free. Transcribed with faster-whisper small (medium is not on disk); a lesson in parts: one timeline per
+  part, then join (the record's last entry: each part's sound padded to its picture, concat filter). Waiting for
+  Luiz's review.
+- **Renascer next** (one file, 0.4 GB): ask João to download it to Downloads.
+- Lessons in the Drive folder (`media/SOURCES.md`). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
     work from the file. Never stream a long job from a link.
   - The disk is nearly full (~1.8 GB free with the raw still in Downloads): one lesson at a time. The transcription
@@ -29,4 +31,4 @@ Last updated: 2026-12-03.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho.
+- Luiz's review of Espelho and Termostato.
