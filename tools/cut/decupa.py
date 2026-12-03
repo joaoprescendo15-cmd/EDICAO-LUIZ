@@ -60,8 +60,9 @@ def is_voice(db, i, thr):
     return 0 <= i < len(db) and db[i] > thr
 
 
-def onset(db, t, thr, back=0.35, fwd=0.20):
-    """The first voiced frame of the run of voice that contains/follows the word start t."""
+def onset(db, t, thr, back=0.35, fwd=0.60):
+    """The first voiced frame of the run of voice that contains/follows the word start t. fwd 0.60 (was 0.20): the
+    small model can put a word start ~0.5 s early in a silence (Termostato p3 "por enquanto"), which left dead air."""
     i0, i1 = int((t - back) / FRAME), int((t + fwd) / FRAME)
     # walk back from the word start while it is voiced, to catch a soft first consonant
     i = int(t / FRAME)
@@ -139,7 +140,9 @@ def main():
         # never into the word before or after that is cut away (he speaks on without a pause between them)
         lo = words[f - 1][1] if f > 0 else 0.0
         hi = words[l + 1][0] if l + 1 < len(words) else total
-        s = max(lo, onset(db, words[f][0], thr) - a.head, 0.0)
+        # look for the voice up to the word's own end (a long first word is often silence, then the word)
+        fwd = min(max(0.6, words[f][1] - words[f][0]), 1.5)
+        s = max(lo, onset(db, words[f][0], thr, fwd=fwd) - a.head, 0.0)
         e = min(hi, offset(db, words[l][1], thr) + a.tail, total)
         if spans and s < spans[-1][1] + a.join:
             # the same take going on after a short breath (or overlapping the piece before): one piece, no cut
