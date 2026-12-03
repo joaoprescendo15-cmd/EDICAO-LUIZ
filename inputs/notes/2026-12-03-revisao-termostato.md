@@ -105,3 +105,11 @@ All the clips have too long a gap between them: silence, or a long start.
 > 11;05 travada no começo da fala " oq acontece entre o momento"
 
 11:05 a stumble at the start of "o que acontece entre o momento".
+
+## João, after I asked for the raws again
+
+> nao precisa baixar novamente, é só cortar no proprio projeto finalizado, todos os erros estão nele e apenas
+> precisam ser retirados, nada precisa ser adicionado
+
+No need to download again: just cut the finished video itself; all the mistakes are in it and only need taking
+out; nothing needs adding.

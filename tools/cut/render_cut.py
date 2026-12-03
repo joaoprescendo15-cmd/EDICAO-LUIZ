@@ -20,6 +20,15 @@ import sys
 import tempfile
 
 
+def bsum(terms):
+    """a+b+c+... as a balanced tree: ffmpeg's expression parser recurses once per "+", and a flat sum of a few
+    hundred pieces fails with "Cannot allocate memory" (234 pieces, Termostato v2, 2026-12-03)."""
+    if len(terms) == 1:
+        return terms[0]
+    m = len(terms) // 2
+    return "(%s+%s)" % (bsum(terms[:m]), bsum(terms[m:]))
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("timeline"); ap.add_argument("out")
@@ -54,16 +63,18 @@ def main():
             # (the same window as select: two pieces that touch must not both count at the shared instant)
             zoom.append("between(t,%.4f,%.4f)*(%.6f+%.6f*(t-%.4f))" % (
                 i, e - 0.0005, z0 - 1, (z1 - z0) / s["dur"], i))
-    sel_expr = "+".join(sel)
-    shift_expr = "+".join(shift)
-    z_expr = "1+" + "+".join(zoom) if zoom else "1"
+    sel_expr = bsum(sel)
+    shift_expr = bsum(shift)
+    z_expr = "1+" + bsum(zoom) if zoom else "1"
 
     # The frame scaled by z (even sizes), then cropped back to W x H, keeping the anchor point still.
-    vf = ("select='{sel}',"
-          "scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,"
-          "crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*{ay}',"
+    zoom_part = ("scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,"
+                 "crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*{ay}',").format(W=W, H=H, z=z_expr, ay=a.anchor_y)
+    if not zoom:
+        zoom_part = ""    # nothing to zoom (cutting a finished video, trim.py): no per-frame scaling, much faster
+    vf = ("select='{sel}',{zoom}"
           "setpts='(T+{shift})/TB',fps=30:start_time=0,format=nv12").format(
-              sel=sel_expr, W=W, H=H, z=z_expr, ay=a.anchor_y, shift=shift_expr)
+              sel=sel_expr, zoom=zoom_part, shift=shift_expr)
     af = "asetnsamples=n=48:p=0,aselect='{sel}',asetpts=N/SR/TB".format(sel=sel_expr)
 
     total = sum(s["dur"] for s in shots)

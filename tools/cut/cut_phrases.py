@@ -69,6 +69,8 @@ def main():
     ap.add_argument("--join", type=float, default=0.30)
     ap.add_argument("--anchor-y", type=float, default=0.33)
     ap.add_argument("--zoom-every", type=float, default=12.0)
+    ap.add_argument("--no-zoom", action="store_true",
+                    help="no zoom added: for cutting a finished video that already has its zooms (2026-12-03)")
     ap.add_argument("--report")
     a = ap.parse_args()
 
@@ -133,11 +135,12 @@ def main():
         z0 = min(1.04, 1.0 + 0.003 * (at - zstart))
         z1 = min(1.04, 1.0 + 0.003 * (at + dur - zstart))
         shot = {"src": a.src, "in": round(s, 6), "dur": round(dur, 6), "at": round(at, 6), "scale": 1.0,
-                "volume": 1.0, "has_audio": True,
-                "keyframes": {"scale": [[0, round(z0, 5)], [round(dur, 6), round(z1, 5)]]}}
+                "volume": 1.0, "has_audio": True}
+        if not a.no_zoom:
+            shot["keyframes"] = {"scale": [[0, round(z0, 5)], [round(dur, 6), round(z1, 5)]]}
         shots.append(shot)
-        lines.append("%7.2f  src %7.2f-%7.2f  %5.2fs  zoom %.1f-%.1f%%  %s  %s" % (
-            at, s, e, dur, z0 * 100, z1 * 100, label, text[:90]))
+        lines.append("%7.2f  src %7.2f-%7.2f  %5.2fs  %s  %s  %s" % (
+            at, s, e, dur, "" if a.no_zoom else "zoom %.1f-%.1f%%" % (z0 * 100, z1 * 100), label, text[:90]))
         at += dur
 
     tl = {"canvas": {"width": a.width, "height": a.height, "fps": 30, "background": "black"},

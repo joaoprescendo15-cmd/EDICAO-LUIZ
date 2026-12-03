@@ -47,4 +47,13 @@
   drifted -6.7 ms at part 2, -15.3 ms at part 3). Checked: sound of the whole against each part at 200 s (p1),
   100 s (p2), 40 and 75 s (p3): 0.0 ms. Frames at the start, both joins and the end: face whole, gentle zoom.
   Not checked by ear. Then the raws (`Termostato brutos`) and part videos deleted (João's yes); 4.6 GB free.
-- Waiting for Luiz's review.
+- 2026-12-03: **Review** [n:2026-12-03-revisao-termostato.md]: repeats, stumbles, fillers ("ahn"), gaps too long.
+  Cause: the whole-file transcript (small model) drops repeats and fillers. João: cut the finished video itself,
+  only take things out (no raws). Done: the finished video's sound transcribed phrase by phrase
+  (`tools/recording/phrases.py`, 112 phrases, 11 min), split into 478 units of voice (`tools/cut/trim.py units`),
+  and 46 units + 14 fillers/stumbles inside units taken out (`media/2026-12-termostato/v2_remove.txt`: each line
+  with its reason and the review's time). Every pause cut to ~0.12 s of silence at a cut (median 0.12, max 0.16),
+  none longer than 0.25 s inside a piece. 8:49: "Só que... é, para tu construir" up to the old cut (it fell
+  inside speech) out: "Elas são importantes em alguns momentos. Uma identidade nova é 95% ação...". Not taken out:
+  "Essa, essa imagem" (5:20; the sound does not show two clear words), "E isso com outras experiências, somada
+  outras experiências" (a self-correction inside one breath). 234 pieces, 10:12.
