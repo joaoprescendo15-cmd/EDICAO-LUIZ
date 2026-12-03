@@ -1,0 +1,50 @@
+# Secrets, accounts, backups and this computer's details: never in git (.env.example lists the key names only)
+LOCAL.md
+.env
+.env.*
+!.env.example
+private/
+*.key
+*.pem
+.envrc
+*.p12
+*.pfx
+*.kdbx
+
+# Media and captured data: notes about them are committed, the files stay outside
+media/
+*.mkv
+*.mp4
+*.mov
+*.m4v
+*.webm
+*.wav
+*.m4a
+*.mp3
+*.aac
+*.opus
+*.jpg
+*.jpeg
+*.png
+*.heic
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+.pytest_cache/
+
+# Node
+node_modules/
+dist/
+build/
+
+# Claude Code: per-user settings and worktrees (the shared .claude/settings.json is committed)
+.claude/settings.local.json
+.claude/worktrees/
+
+# Operating system and logs
+.DS_Store
+Thumbs.db
+*.log
