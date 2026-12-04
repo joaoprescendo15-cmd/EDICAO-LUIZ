@@ -2,6 +2,12 @@
 
 Every correction, newest first.
 
+## 2026-12-03 - Termostato v2: "diferente" cut at 7:57 (João)
+[n:2026-12-03-revisao-termostato.md] "no momento 7:57 que cortou 'diferente'". Cause: the agent took out short
+sounds with no word in them as fillers; seven were the soft end of the word before ("diferen-te", "desconfor-to",
+"difícil"). Rule unchanged (C3: never into a syllable); method in `rules/cutting.md`: a no-word sound right after a
+word is checked on a clip with and without it before it goes.
+
 ## 2026-12-03 - review of Termostato (in the chat on João's computer)
 [n:2026-12-03-revisao-termostato.md] "Está com os cortes certos e a linha de raciocínio conectada, mas tem algumas
 repetições e vícios de linguagem". Lasting points, applied in `rules/cutting.md`:

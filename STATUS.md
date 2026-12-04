@@ -6,10 +6,10 @@ Last updated: 2026-12-03.
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
   (`projects/2026-12-espelho/record.md`). Waiting for Luiz's review: log any correction in `feedback/log.md`, then
   `rules/`. João deleted its raw.
-- **Termostato v2 delivered** (2026-12-03, after the review): `C:\Users\joaov\Downloads\Termostato - editado v2.mp4`,
-  10:12, cut from the first delivery (`Termostato - editado.mp4`, 11:23; João: only take things out, no raws).
+- **Termostato v3 delivered** (2026-12-03, after the review): `C:\Users\joaov\Downloads\Termostato - editado v3.mp4`,
+  10:13 (v2 had cut word ends, João; fixed), cut from the first delivery (`Termostato - editado.mp4`, 11:23; João: only take things out, no raws).
   Repeats, stumbles, fillers out; every pause ~0.12 s (`projects/2026-12-termostato/record.md`,
-  `media/2026-12-termostato/v2_remove.txt`). The old file stays in Downloads until v2 is approved (it is v2's
+  `media/2026-12-termostato/v2_remove.txt`). The old file stays in Downloads until v3 is approved (it is its
   source). Raws deleted. Waiting for the review.
 - **How to cut from now on** (Luiz's review, `rules/cutting.md` C3-C6): transcribe phrase by phrase
   (`tools/recording/phrases.py`; a whole-file transcript hides repeats and fillers), pick, read the kept text once
@@ -35,4 +35,4 @@ Last updated: 2026-12-03.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho and of Termostato v2.
+- Luiz's review of Espelho and of Termostato v3.

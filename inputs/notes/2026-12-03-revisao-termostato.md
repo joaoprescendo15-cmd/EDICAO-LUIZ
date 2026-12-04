@@ -113,3 +113,9 @@ All the clips have too long a gap between them: silence, or a long start.
 
 No need to download again: just cut the finished video itself; all the mistakes are in it and only need taking
 out; nothing needs adding.
+
+## João, on v2
+
+> apenas na aula no momento 7:57 que cortou "diferente" quanto tempo demora para fazer
+
+Only at 7:57 of the lesson, "diferente" got cut; how long does it take to fix?

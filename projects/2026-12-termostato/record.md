@@ -63,3 +63,6 @@
   is 100 of them), sync 0.0 ms at 9 points. The v2 sound transcribed phrase by phrase to check: the flagged
   repeats are gone; three fillers left ("eh" 6:30, "Ahn" 7:53, "é" 7:56 of v1), each found on short clips of
   the sound and taken out (`v2_remove.txt` end). Re-rendered.
+- 2026-12-03: João on v2: "diferente" cut at 7:57. Seven of the removed no-word units were word ends: each
+  removed no-word unit transcribed on a clip with and without it; U36, U65, U222, U325, U377, U399, U454 put back
+  (U177, U263, U384 stay out: no change, or a stumble). v3: 233 pieces, 10:13.
