@@ -63,14 +63,16 @@ def main():
             # z0 + (z1-z0) * (t - in) / dur, only inside this piece (z0 is 1.0 unless a zoom runs on across cuts,
             # cut_phrases.py)
             # (the same window as select: two pieces that touch must not both count at the shared instant)
-            zoom.append("between(t,%.6f,%.6f)*(%.6f+%.6f*(t-%.4f))" % (
+            zoom.append("between(t,%.6f,%.6f)*(%.6f+%.6f*max(0,t-%.6f))" % (
                 i - 0.0001, e - 0.0001, z0 - 1, (z1 - z0) / s["dur"], i))
     sel_expr = bsum(sel)
     shift_expr = bsum(shift)
     z_expr = "1+" + bsum(zoom) if zoom else "1"
 
     # The frame scaled by z (even sizes), then cropped back to W x H, keeping the anchor point still.
-    zoom_part = ("scale=w='2*trunc({W}*({z})/2)':h='2*trunc({H}*({z})/2)':eval=frame:flags=bicubic,"
+    # max(1, ...): a frame a hair before a piece's start (the window opens 0.1 ms early) must not come out
+    # 2 px smaller than the canvas: the crop then fails and ffmpeg stops with no message (exit 127, Renascer)
+    zoom_part = ("scale=w='2*trunc({W}*max(1,{z})/2)':h='2*trunc({H}*max(1,{z})/2)':eval=frame:flags=bicubic,"
                  "crop={W}:{H}:x='(iw-{W})/2':y='(ih-{H})*{ay}',").format(W=W, H=H, z=z_expr, ay=a.anchor_y)
     if not zoom:
         zoom_part = ""    # nothing to zoom (cutting a finished video, trim.py): no per-frame scaling, much faster
