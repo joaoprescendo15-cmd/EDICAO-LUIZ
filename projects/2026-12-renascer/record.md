@@ -24,3 +24,11 @@
   ("autoestima") kept.
 - `tools/cut/trim.py build --keep --zoom`: p1 22 pieces 2:28.6, p2 43 pieces 4:42.8 (7:11 in all), slow zoom
   running across cuts (rules/zooms.md).
+- 2026-12-03: `tools/cut/render_cut.py` per part (zoom fixed: never under 100% at a piece's first frame), parts
+  joined (each part's sound padded to its picture, concat filter): 7:11, sync 0.0 ms. The output transcribed again
+  phrase by phrase: 7 suspects. Each heard in the raw alone and in the output with ~10 s of context: 4 were the
+  model's mistakes (a word's soft end heard as "é": "praia, a tua Porsche", "concisa e direta", "falar que tu
+  quer"; "Graças a Deus" for "dar os próximos passos"). 3 real, all in recording 2: "Quando eu" said twice (U149:
+  the next unit starts "Quando eu digo concreto"), "é" before "ligar para as empresas" and before "pedir
+  indicações" (a separate burst of sound before the word; cut at the dip after it). Lesson: a phrase transcribed
+  alone shows fillers well but also invents some; check each one in context before cutting.

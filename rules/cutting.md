@@ -21,7 +21,7 @@ C6. **Read the finished text through for sense** ("importante fazer uma revisão
     around it goes. (person)
 
 How (the agent's method, 2026-12-03): transcribe phrase by phrase (`tools/recording/phrases.py`; a whole-file
-transcript drops repeats and fillers), pick phrases and word ranges (`tools/cut/cut_phrases.py`), then read the
+transcript drops repeats and fillers), pick phrases, then units and time spans to take out (`tools/cut/trim.py`), then read the
 picked text in order once, as he would hear it, before rendering. A sound with no word in it, right after a word, is
 often the soft end of that word ("diferen-te"): it goes only if a clip without it still ends the word whole
 (2026-12-03, João).

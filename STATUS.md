@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-03.
+Last updated: 2026-12-04.
 
 ## Next session starts here
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
@@ -15,7 +15,11 @@ Last updated: 2026-12-03.
   (`tools/recording/phrases.py`; a whole-file transcript hides repeats and fillers), pick, read the kept text once
   for sense, then transcribe the render again and look for "ahn"/"é"/repeats before delivering. A lesson in parts:
   one timeline per part, then join (Termostato record: each part's sound padded to its picture, concat filter).
-- **Renascer next** (one file, 0.4 GB): ask João to download it to Downloads.
+- **Renascer** (2026-12-03, `projects/2026-12-renascer/record.md`): cut from the two raws with the new method,
+  7:10 (430.3 s). Delivered to `C:\Users\joaov\Downloads\Renascer - editado.mp4`. Waiting for Luiz's review. Raws deleted
+  (João asked for room; they are in the Drive).
+- **Checking the render's transcript**: a phrase transcribed alone shows fillers but also invents some (a word's
+  soft end heard as "é"). Hear each suspect in context (~10 s of the output) before cutting it.
 - Lessons in the Drive folder (`media/SOURCES.md`). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
     work from the file. Never stream a long job from a link.
@@ -35,4 +39,4 @@ Last updated: 2026-12-03.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho and of Termostato v3.
+- Luiz's review of Espelho, Termostato v3 and Renascer.
