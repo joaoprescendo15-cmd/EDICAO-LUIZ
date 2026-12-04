@@ -14,7 +14,18 @@ remove.txt: one line per thing taken out, then "# why":
     U12  /  U12-U15        whole units (a unit is a stretch he says without a pause)
     U12 w0  /  U12 w1-3    words of a unit, as the units list numbers them from 0 (a filler glued to a word): the
                            cut goes in the quietest 10 ms between the words, with no pad
-    T 527.9-529.5          a time span (s), e.g. up to an old cut that is known exactly Read the kept text in order once before rendering (C6).
+    T 527.9-529.5          a time span (s), e.g. up to an old cut that is known exactly
+Read the kept text in order once before rendering (C6).
+
+From a raw (Renascer, 2026-12-03), with --keep keep.txt: lines "P12" or "P12-P20", the phrases (phrases.py's
+numbers) of the takes that stay, in the raw's order; everything else is out. Then:
+    trim.py units ... --keep keep.txt       only the kept units, a "----" line between two kept stretches
+    trim.py nowords ... --keep keep.txt     each kept unit with no word: transcribed with the unit before it, with
+                                            and without it; "word end" if the words change (keep it: "diferen-te",
+                                            João 2026-12-03), else it can go as a filler
+    trim.py build ... --keep keep.txt --zoom --src raw.mov
+--zoom: Luiz's slow zoom (rules/zooms.md): from 100%, +0.3% a second, at most +4%, running on across the cuts of
+about 12 s of video, then 100% again at the next cut.
 """
 import argparse
 import json
@@ -66,28 +77,77 @@ def valley(db, a, b):
     return (i + 0.5) * F
 
 
+def kept_units(a, units, phrases):
+    """Units that overlap a kept phrase (--keep), or all."""
+    if not a.keep:
+        return set(range(len(units)))
+    spans = []
+    for n, line in enumerate(open(a.keep, encoding="utf-8"), 1):
+        line = line.split("#")[0].strip()
+        if not line:
+            continue
+        m = re.fullmatch(r"P(\d+)(?:\s*-\s*P?(\d+))?", line)
+        if not m:
+            sys.exit("keep.txt line %d: %r (P12 or P12-P20)" % (n, line))
+        for k in range(int(m.group(1)), int(m.group(2) or m.group(1)) + 1):
+            spans.append((phrases[k]["s"], phrases[k]["e"]))
+    return {k for k, (s, e) in enumerate(units) if any(s < pe and e > ps for ps, pe in spans)}
+
+
 def clock(t):
     return "%d:%05.2f" % (t // 60, t % 60)
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("mode", choices=["units", "build"])
+    ap.add_argument("mode", choices=["units", "build", "nowords"])
     ap.add_argument("phrases"); ap.add_argument("wav"); ap.add_argument("rest", nargs="+")
     ap.add_argument("--gap", type=float, default=0.08, help="a silence this long (s) ends a unit")
     ap.add_argument("--head", type=float, default=0.04)
     ap.add_argument("--tail", type=float, default=0.09)
     ap.add_argument("--soft", type=float, default=10.0, help="edges reach out to sounds this many dB under the bar")
     ap.add_argument("--src")
+    ap.add_argument("--keep", help="phrases kept (from a raw): P12 / P12-P20 lines")
+    ap.add_argument("--zoom", action="store_true", help="add Luiz's slow zoom (cutting a raw)")
+    ap.add_argument("--zoom-every", type=float, default=12.0)
+    ap.add_argument("--width", type=int, default=1920); ap.add_argument("--height", type=int, default=1080)
     a = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     db, thr, units, texts = load(a)
     total = len(db) * F
+    kept = kept_units(a, units, json.load(open(a.phrases, encoding="utf-8"))["phrases"])
+
+    if a.mode == "nowords":
+        import wave
+        import numpy as np
+        from faster_whisper import WhisperModel
+        with wave.open(a.wav) as w:
+            audio = np.frombuffer(w.readframes(w.getnframes()), dtype=np.int16).astype(np.float32) / 32768.0
+        model = WhisperModel("small", device="cpu", compute_type="int8")
+        def said(s, e):
+            seg, _ = model.transcribe(audio[int(s * 16000):int(e * 16000)], language="pt", vad_filter=False,
+                                      beam_size=5, condition_on_previous_text=False)
+            return re.sub(r"[^\w ]", "", " ".join(x.text for x in seg).lower()).split()
+        for k in sorted(kept):
+            if texts[k] or k == 0 or k - 1 not in kept:
+                continue
+            ps = units[k - 1][0]
+            with_it, without = said(ps, units[k][1] + 0.1), said(ps, units[k - 1][1] + 0.1)
+            print("U%d %s %.2fs: %s  | with: %s | without: %s" % (
+                k, clock(units[k][0]), units[k][1] - units[k][0],
+                "word end (keep)" if with_it != without else "can go", " ".join(with_it), " ".join(without)),
+                flush=True)
+        return
 
     if a.mode == "units":
         with open(a.rest[0], "w", encoding="utf-8") as f:
             prev = None
             for k, (s, e) in enumerate(units):
+                if k not in kept:
+                    if prev is not None:
+                        f.write("----\n")
+                    prev = None
+                    continue
                 f.write("U%-4d %s %4.2fs %5s  %s\n" % (k, clock(s), e - s, "" if prev is None else "%.2f" % (s - prev),
                                                      " ".join(w[2] for w in texts[k])))
                 prev = e
@@ -95,7 +155,7 @@ def main():
         return
 
     # what is heard: each unit as an interval; whole units, words of a unit, or a time span taken out
-    keep = {k: [list(u)] for k, u in enumerate(units)}   # unit -> its kept intervals
+    keep = {k: ([list(u)] if k in kept else []) for k, u in enumerate(units)}   # unit -> its kept intervals
     cut_edge = set()                                       # interval edges made by a cut inside speech
     timespans = []
     for n, line in enumerate(open(a.rest[0], encoding="utf-8"), 1):
@@ -132,7 +192,7 @@ def main():
                 if e0 > hi:
                     new.append([hi, e0]); cut_edge.add(round(hi, 3))
             keep[k] = [x for x in new if x[1] - x[0] >= 0.04]
-    removed = sum(1 for k in keep if not keep[k])
+    removed = sum(1 for k in keep if not keep[k] and k in kept)
     iv = sorted(x for k in keep for x in keep[k])
 
     spans = []
@@ -150,13 +210,20 @@ def main():
         while n < limit / F and 0 <= i + (step if step > 0 else -1) < len(db) and db[i + (0 if step > 0 else -1)] > soft:
             i += step; n += 1
         return i * F
+    import bisect
+    ustarts = [u[0] for u in units]
     out, at = [], 0.0
     prev_end = 0.0
     for s, e in spans:
+        # never reach into the next or the last unit (it may be cut away: another take)
+        j = bisect.bisect_right(ustarts, e - 1e-6)
+        nxt = units[j][0] - 0.03 if j < len(units) else total
+        j = bisect.bisect_left(ustarts, s - 1e-6) - 1
+        prv = units[j][1] + 0.03 if j >= 0 else 0.0
         if round(s, 3) not in cut_edge:
-            s = max(reach(s, -1), prev_end)
+            s = max(min(reach(s, -1), s), prev_end, min(prv, s))
         if round(e, 3) not in cut_edge:
-            e = reach(e, +1)
+            e = min(max(reach(e, +1), e), max(nxt, e))
         prev_end = e
         s0 = s if round(s, 3) in cut_edge else max(0.0, s - a.head)
         e0 = e if round(e, 3) in cut_edge else min(total, e + a.tail)
@@ -173,7 +240,15 @@ def main():
         out.append({"src": a.src, "in": round(s0, 6), "dur": round(e0 - s0, 6), "at": round(at, 6), "scale": 1.0,
                     "volume": 1.0, "has_audio": True})
         at += e0 - s0
-    tl = {"canvas": {"width": 1920, "height": 1080, "fps": 30, "background": "black"},
+    if a.zoom:
+        zstart = 0.0
+        for v in out:
+            if v["at"] - zstart >= a.zoom_every:
+                zstart = v["at"]
+            z0 = min(1.04, 1.0 + 0.003 * (v["at"] - zstart))
+            z1 = min(1.04, 1.0 + 0.003 * (v["at"] + v["dur"] - zstart))
+            v["keyframes"] = {"scale": [[0, round(z0, 5)], [v["dur"], round(z1, 5)]]}
+    tl = {"canvas": {"width": a.width, "height": a.height, "fps": 30, "background": "black"},
           "duration": round(at, 6), "video": out, "audio": [], "captions": {"words": []}}
     json.dump(tl, open(a.rest[1], "w", encoding="utf-8"), indent=1)
     print("%d units, %d removed whole; %d pieces, %.1f s (%d:%02d) from %.1f s" % (
