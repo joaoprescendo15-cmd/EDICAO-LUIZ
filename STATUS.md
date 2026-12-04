@@ -20,6 +20,13 @@ Last updated: 2026-12-04.
   (João asked for room; they are in the Drive).
 - **Checking the render's transcript**: a phrase transcribed alone shows fillers but also invents some (a word's
   soft end heard as "é"). Hear each suspect in context (~10 s of the output) before cutting it.
+- **Still to do** (João, 2026-12-04 night: "comece a fazer os restantes que estão no drive", on my own while he
+  sleeps): O Último Começo (1.09 GB), Pensar (1.81 GB), Sentir (2.05 GB), Ação (2 recordings, 2.81 GB); ids in
+  `media/SOURCES.md`. At 00:05 every file answered "Quota exceeded" without sign-in; the in-app browser is not
+  signed in to Google. A retry loop (one normal download per lesson every 40 min, up to 7 h) runs in the
+  background. Splitting a download into range requests to get past the quota is not allowed (blocked). If nothing
+  came: ask João to download them signed in (Chrome) to Downloads, one or two at a time (~3 GB free).
+  In Downloads there are 3 stalled Chrome downloads of João's ("Não confirmado *.crdownload", 1.4 GB): his, left alone.
 - Lessons in the Drive folder (`media/SOURCES.md`). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
     work from the file. Never stream a long job from a link.
