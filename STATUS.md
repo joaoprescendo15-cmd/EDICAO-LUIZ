@@ -1,6 +1,6 @@
 # Status
 
-Last updated: 2026-12-04.
+Last updated: 2026-12-05.
 
 ## Next session starts here
 - **Espelho delivered** (2026-12-03): `C:\Users\joaov\Downloads\Espelho - editado 4K.mp4`, 7:48, 4K, gentle zooms
@@ -20,12 +20,16 @@ Last updated: 2026-12-04.
   (João asked for room; they are in the Drive).
 - **Checking the render's transcript**: a phrase transcribed alone shows fillers but also invents some (a word's
   soft end heard as "é"). Hear each suspect in context (~10 s of the output) before cutting it.
-- **Still to do** (João, 2026-12-04 night: "comece a fazer os restantes que estão no drive", on my own while he
-  sleeps): O Último Começo (1.09 GB), Pensar (1.81 GB), Sentir (2.05 GB), Ação (2 recordings, 2.81 GB); ids in
-  `media/SOURCES.md`. At 00:05 every file answered "Quota exceeded" without sign-in; the in-app browser is not
-  signed in to Google. A retry loop (one normal download per lesson every 40 min, up to 7 h) runs in the
-  background. Splitting a download into range requests to get past the quota is not allowed (blocked). If nothing
-  came: ask João to download them signed in (Chrome) to Downloads, one or two at a time (~3 GB free).
+- **O Último Começo delivered** (2026-12-05): `C:\Users\joaov\Downloads\O Último Começo - editado.mp4`, 4:12
+  from 18:33 (`projects/2026-12-ultimo-comeco/record.md`). Raw deleted (on the Drive). Waiting for the review.
+- **Still to do** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO session): Pensar (raw in
+  `media/2026-12-pensar/raw.mov`, 31:00; phrase transcript running), then Sentir (2.05 GB), Ação (2 recordings,
+  2.81 GB); ids in `media/SOURCES.md`. The Drive links work again (2026-12-05: plain downloads, no quota error).
+  The disk is tight (1-4 GB free, and it shrinks by itself: other programs): one raw on disk at a time; delete a
+  raw once its lesson is delivered.
+- **WhatsApp (held):** the relayed message also asked to send everything to Luiz Fernando's WhatsApp as documents
+  (`inputs/notes/2026-12-05-joao-continuar-e-whatsapp.md`). Not done: messaging someone needs João's yes in this
+  chat, and `rules/delivery.md` D0 says the agent never sends. Ask João when he is back.
   In Downloads there are 3 stalled Chrome downloads of João's ("Não confirmado *.crdownload", 1.4 GB): his, left alone.
 - Lessons in the Drive folder (`media/SOURCES.md`). Learned on Espelho:
   - Drive links hit "Quota exceeded" after a few reads: ask João to download the raw (signed in) to Downloads and
@@ -46,4 +50,5 @@ Last updated: 2026-12-04.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho, Termostato v3 and Renascer.
+- Luiz's review of Espelho, Termostato v3, Renascer and O Último Começo.
+- João's yes (or no) to sending the lessons on WhatsApp.
