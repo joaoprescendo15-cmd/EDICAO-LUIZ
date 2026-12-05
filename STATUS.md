@@ -22,8 +22,10 @@ Last updated: 2026-12-05.
   soft end heard as "é"). Hear each suspect in context (~10 s of the output) before cutting it.
 - **O Último Começo delivered** (2026-12-05): `C:\Users\joaov\Downloads\O Último Começo - editado.mp4`, 4:12
   from 18:33 (`projects/2026-12-ultimo-comeco/record.md`). Raw deleted (on the Drive). Waiting for the review.
-- **Still to do** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO session): Pensar (raw in
-  `media/2026-12-pensar/raw.mov`, 31:00; phrase transcript running), then Sentir (2.05 GB), Ação (2 recordings,
+- **Pensar delivered** (2026-12-05): `C:\Users\joaov\Downloads\Pensar - editado.mp4`, 9:12 from 31:00
+  (`projects/2026-12-pensar/record.md`). Raw deleted (on the Drive). Waiting for the review.
+- **Still to do** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO session): Sentir (2.05 GB,
+  downloading 2026-12-05), then Ação (2 recordings,
   2.81 GB); ids in `media/SOURCES.md`. The Drive links work again (2026-12-05: plain downloads, no quota error).
   The disk is tight (1-4 GB free, and it shrinks by itself: other programs): one raw on disk at a time; delete a
   raw once its lesson is delivered.
@@ -50,5 +52,5 @@ Last updated: 2026-12-05.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho, Termostato v3, Renascer and O Último Começo.
+- Luiz's review of Espelho, Termostato v3, Renascer, O Último Começo and Pensar.
 - João's yes (or no) to sending the lessons on WhatsApp.
