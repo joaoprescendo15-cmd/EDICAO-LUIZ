@@ -32,3 +32,10 @@
   head and tail never reach into a removed span or a removed/unkept unit. Also cut: U228 ("quando aquilo" twice;
   U229 holds the whole line) and U468 (a short sound heard as "É..." before "Isso não significa"; U469 holds
   "Isso"), both spliced and transcribed before. Rebuilt and rendered again.
+- 2026-12-05: the second render still had "é" at 3 spots: the first fix measured from the piece end after its
+  reach, not from the kept voice (fixed: from the voice), and 3 cut ends were inside the filler's tail (moved after
+  reading the loudness: 27.90, 402.44, 1702.84). Each splice transcribed from the timeline before rendering
+  (`media/2026-12-sentir/tl_listen.py`). Third render 9:49 (589.63 s both); output transcribed again: no filler,
+  no repeat left.
+- **2026-12-05, delivered: `C:\Users\joaov\Downloads\Sentir - editado.mp4`**, 1920x1080 HEVC 30 fps, 9:49.
+  Raw deleted for room (on the Drive). Waiting for Luiz's review.

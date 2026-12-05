@@ -216,6 +216,7 @@ def main():
     out, at = [], 0.0
     prev_end = 0.0
     for s, e in spans:
+        s_in, e_in = s, e                                   # the kept voice, before any reach, head or tail
         # never reach into the next or the last unit (it may be cut away: another take)
         j = bisect.bisect_right(ustarts, e - 1e-6)
         nxt = units[j][0] - 0.03 if j < len(units) else total
@@ -230,8 +231,8 @@ def main():
         e0 = e if round(e, 3) in cut_edge else min(total, e + a.tail)
         # the head and tail never reach into a stretch that was taken out: a filler right after a pause was
         # partly kept by the tail of the unit before it ("É, tu já começa", Sentir 2026-12-05)
-        e0 = min([e0] + [lo for lo, hi in gone if lo >= e - 1e-6])
-        s0 = max([s0] + [hi for lo, hi in gone if hi <= s + 1e-6])
+        e0 = min([e0] + [lo for lo, hi in gone if lo >= e_in - 1e-6])
+        s0 = max([s0] + [hi for lo, hi in gone if hi <= s_in + 1e-6])
         if out and s0 < out[-1]["in"] + out[-1]["dur"]:
             s0 = out[-1]["in"] + out[-1]["dur"]
         s0, e0 = round(s0 * 30) / 30, round(e0 * 30) / 30
