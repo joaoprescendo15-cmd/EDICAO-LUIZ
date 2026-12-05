@@ -24,8 +24,12 @@ Last updated: 2026-12-05.
   from 18:33 (`projects/2026-12-ultimo-comeco/record.md`). Raw deleted (on the Drive). Waiting for the review.
 - **Pensar delivered** (2026-12-05): `C:\Users\joaov\Downloads\Pensar - editado.mp4`, 9:12 from 31:00
   (`projects/2026-12-pensar/record.md`). Raw deleted (on the Drive). Waiting for the review.
-- **Still to do** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO session): Sentir (2.05 GB,
-  downloading 2026-12-05), then Ação (2 recordings,
+- **Sentir delivered** (2026-12-05): `C:\Users\joaov\Downloads\Sentir - editado.mp4`, 9:49 from 35:03
+  (`projects/2026-12-sentir/record.md`). Raw deleted (on the Drive). Waiting for the review.
+- **To redo (a `trim.py` bug, fixed 2026-12-05):** Pensar (5 cut fillers kept their first ~0.1 s) and O Último
+  Começo (3, ~0.03-0.13 s): download each raw again, build `tl.json` with the fixed `trim.py` (same keep/remove),
+  render, replace the file in Downloads. Their records say where.
+- **Still to do** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO session): Ação (2 recordings,
   2.81 GB); ids in `media/SOURCES.md`. The Drive links work again (2026-12-05: plain downloads, no quota error).
   The disk is tight (1-4 GB free, and it shrinks by itself: other programs): one raw on disk at a time; delete a
   raw once its lesson is delivered.
@@ -52,5 +56,5 @@ Last updated: 2026-12-05.
   Package: `media/teste-capcut/teste-capcut-luiz.zip`. Never tried on Luiz's computer.
 
 ## Waiting on João / Luiz
-- Luiz's review of Espelho, Termostato v3, Renascer, O Último Começo and Pensar.
+- Luiz's review of Espelho, Termostato v3, Renascer, O Último Começo, Pensar and Sentir.
 - João's yes (or no) to sending the lessons on WhatsApp.
