@@ -33,3 +33,7 @@
   render: before "deixou a tarefa" (src 1255.5), "não deixa" (1585.8, the "é não deixa" heard at 8:00) and
   "quanto mais" (1700.3). The fixed build changes only those 3 piece ends. Not rendered again yet (the raw was
   deleted for room): to redo, download the raw again and render `tl.json` built with the fixed `trim.py`.
+- 2026-12-05, redone: `tl.json` built again with the fixed `trim.py` (same keep/remove); it differs from the
+  delivered cut only at the edges named above. Each changed splice transcribed from the timeline before rendering
+  (`media/2026-12-sentir/tl_listen.py`): clean. Raw downloaded again, rendered, deleted; **the file in Downloads
+  replaced** (same name). Waiting for Luiz's review.

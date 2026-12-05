@@ -28,11 +28,10 @@ Last updated: 2026-12-05.
   (`projects/2026-12-sentir/record.md`). Raw deleted (on the Drive). Waiting for the review.
 - **Ação delivered** (2026-12-05): `C:\Users\joaov\Downloads\Ação - editado.mp4`, 9:56 from two recordings
   (45:14) (`projects/2026-12-acao/record.md`). Raws deleted (on the Drive). Waiting for the review.
-- **To redo (a `trim.py` bug, fixed 2026-12-05):** Pensar (5 cut fillers kept their first ~0.1 s) and O Último
-  Começo (3, ~0.03-0.13 s): download each raw again, build `tl.json` with the fixed `trim.py` (same keep/remove),
-  render, replace the file in Downloads. Their records say where.
+- **Redone 2026-12-05** (the `trim.py` bug): Pensar (9:11) and O Último Começo (4:12) rendered again with the
+  fixed tool; the files in Downloads replaced, same names.
 - **All lessons in the Drive are cut** (João, 2026-12-04, and again 2026-12-05 relayed by the JOAO-PRESCENDO
-  session): only the two redos above are left. Ids in `media/SOURCES.md`; the Drive links work (plain downloads).
+  session): all delivered and the redos done. Ids in `media/SOURCES.md`; the Drive links work (plain downloads).
   The disk is tight (1-4 GB free, and it shrinks by itself: other programs): one raw on disk at a time; delete a
   raw once its lesson is delivered.
 - **WhatsApp (held):** the relayed message also asked to send everything to Luiz Fernando's WhatsApp as documents

@@ -37,3 +37,7 @@
   like the raw, 4:12, 119 MB. Raw deleted for room (it is on the Drive). Waiting for Luiz's review.
 - 2026-12-05 (found on Sentir): the `trim.py` tail bug kept ~0.03 s before the cut "eh" at src 405.8 and ~0.07 s
   at 732.6 (before the cut "eh, isso é um número"). The output check heard nothing there; not rendered again.
+- 2026-12-05, redone: `tl.json` built again with the fixed `trim.py` (same keep/remove); it differs from the
+  delivered cut only at the edges named above. Each changed splice transcribed from the timeline before rendering
+  (`media/2026-12-sentir/tl_listen.py`): clean. Raw downloaded again, rendered, deleted; **the file in Downloads
+  replaced** (same name). Waiting for Luiz's review.
