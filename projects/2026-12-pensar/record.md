@@ -29,3 +29,7 @@
   changes nothing the model hears; kept as is (a short "é" may still be heard before "não").
 - **2026-12-05, delivered: `C:\Users\joaov\Downloads\Pensar - editado.mp4`**, 1920x1080 HEVC 30 fps, 9:12.
   Raw deleted for room (on the Drive). Waiting for Luiz's review.
+- 2026-12-05 (found on Sentir): the `trim.py` tail bug left the first ~0.07-0.10 s of three cut fillers in this
+  render: before "deixou a tarefa" (src 1255.5), "não deixa" (1585.8, the "é não deixa" heard at 8:00) and
+  "quanto mais" (1700.3). The fixed build changes only those 3 piece ends. Not rendered again yet (the raw was
+  deleted for room): to redo, download the raw again and render `tl.json` built with the fixed `trim.py`.

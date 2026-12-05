@@ -193,6 +193,7 @@ def main():
                     new.append([hi, e0]); cut_edge.add(round(hi, 3))
             keep[k] = [x for x in new if x[1] - x[0] >= 0.04]
     removed = sum(1 for k in keep if not keep[k] and k in kept)
+    gone = list(timespans) + [tuple(units[k]) for k in keep if not keep[k]]   # cut spans, removed and unkept units
     iv = sorted(x for k in keep for x in keep[k])
 
     spans = []
@@ -227,6 +228,10 @@ def main():
         prev_end = e
         s0 = s if round(s, 3) in cut_edge else max(0.0, s - a.head)
         e0 = e if round(e, 3) in cut_edge else min(total, e + a.tail)
+        # the head and tail never reach into a stretch that was taken out: a filler right after a pause was
+        # partly kept by the tail of the unit before it ("É, tu já começa", Sentir 2026-12-05)
+        e0 = min([e0] + [lo for lo, hi in gone if lo >= e - 1e-6])
+        s0 = max([s0] + [hi for lo, hi in gone if hi <= s + 1e-6])
         if out and s0 < out[-1]["in"] + out[-1]["dur"]:
             s0 = out[-1]["in"] + out[-1]["dur"]
         s0, e0 = round(s0 * 30) / 30, round(e0 * 30) / 30

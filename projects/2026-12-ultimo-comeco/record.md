@@ -35,3 +35,5 @@
   heard in context: "caso isso aconteça. A meta aqui do experimento é executar de 12 a 14 dias".
 - **2026-12-05, delivered: `C:\Users\joaov\Downloads\O Último Começo - editado.mp4`**, 1920x1080 HEVC 30 fps
   like the raw, 4:12, 119 MB. Raw deleted for room (it is on the Drive). Waiting for Luiz's review.
+- 2026-12-05 (found on Sentir): the `trim.py` tail bug kept ~0.03 s before the cut "eh" at src 405.8 and ~0.07 s
+  at 732.6 (before the cut "eh, isso é um número"). The output check heard nothing there; not rendered again.
